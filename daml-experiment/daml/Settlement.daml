@@ -1,0 +1,46 @@
+module Settlement where
+
+-- Educational shared-state ledger. All three institutions see all fields.
+-- No token transfers, private discovery, legal discharge or live Canton integration.
+-- Values are integer cash units (millions in the article's illustrative example).
+template SettlementState
+  with
+    a : Party
+    b : Party
+    c : Party
+    cashA : Int
+    cashB : Int
+    cashC : Int
+    ab : Int
+    bc : Int
+    ca : Int
+  where
+    signatory a, b, c
+    ensure a /= b && b /= c && a /= c && cashA >= 0 && cashB >= 0 && cashC >= 0 && ab >= 0 && bc >= 0 && ca >= 0
+
+    -- Consuming choice: the old state is archived and replaced atomically.
+    -- All three participants must authorize every transition (deliberately conservative).
+    choice Discharge : ContractId SettlementState
+      with
+        selectAB : Bool
+        selectBC : Bool
+        selectCA : Bool
+      controller a, b, c
+      do
+        assertMsg "Select at least one obligation" (selectAB || selectBC || selectCA)
+        assertMsg "Selected obligation already discharged" ((not selectAB || ab > 0) && (not selectBC || bc > 0) && (not selectCA || ca > 0))
+        let payAB = if selectAB then ab else 0
+        let payBC = if selectBC then bc else 0
+        let payCA = if selectCA then ca else 0
+        let nextA = cashA - payAB + payCA
+        let nextB = cashB - payBC + payAB
+        let nextC = cashC - payCA + payBC
+        assertMsg "Insufficient net cash" (nextA >= 0 && nextB >= 0 && nextC >= 0)
+        assertMsg "Cash conservation" (nextA + nextB + nextC == cashA + cashB + cashC)
+        create this with
+          cashA = nextA
+          cashB = nextB
+          cashC = nextC
+          ab = ab - payAB
+          bc = bc - payBC
+          ca = ca - payCA

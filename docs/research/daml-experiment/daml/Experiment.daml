@@ -1,0 +1,70 @@
+module Experiment where
+
+import Daml.Script
+import Settlement
+
+matches : Optional SettlementState -> SettlementState -> Bool
+matches actual expected = case actual of
+  None -> False
+  Some x -> x.a == expected.a && x.b == expected.b && x.c == expected.c && x.cashA == expected.cashA && x.cashB == expected.cashB && x.cashC == expected.cashC && x.ab == expected.ab && x.bc == expected.bc && x.ca == expected.ca
+
+-- Run against IDE ledger with dpm test; optionally run against local Canton sandbox.
+-- A failed submission must not change the active state.
+experiment : Script ()
+experiment = script do
+  a <- allocateParty "InstitutionA"
+  b <- allocateParty "InstitutionB"
+  c <- allocateParty "InstitutionC"
+  let actors = [a,b,c]
+  let initial = SettlementState with a = a; b = b; c = c; cashA = 0; cashB = 0; cashC = 0; ab = 10; bc = 10; ca = 10
+  submitMustFail (actAs [a,b]) do
+    createCmd initial
+  cid <- submit (actAs actors) do
+    createCmd initial
+  -- Each gross payment fails without prefunding.
+  submitMustFail (actAs actors) do
+    exerciseCmd cid Discharge with selectAB = True; selectBC = False; selectCA = False
+  submitMustFail (actAs actors) do
+    exerciseCmd cid Discharge with selectAB = False; selectBC = True; selectCA = False
+  submitMustFail (actAs actors) do
+    exerciseCmd cid Discharge with selectAB = False; selectBC = False; selectCA = True
+  -- Missing authorization prevents even a balanced batch.
+  submitMustFail (actAs [a,b]) do
+    exerciseCmd cid Discharge with selectAB = True; selectBC = True; selectCA = True
+  unchanged <- queryContractId a cid
+  assert (matches unchanged initial)
+  -- Complete circular offset with unanimous authorization.
+  settled <- submit (actAs actors) do
+    exerciseCmd cid Discharge with selectAB = True; selectBC = True; selectCA = True
+  result <- queryContractId a settled
+  assert (matches result (initial with ab = 0; bc = 0; ca = 0))
+  archived <- queryContractId a cid
+  assert (case archived of None -> True; Some _ -> False)
+  -- Replay and second discharge are rejected.
+  submitMustFail (actAs actors) do
+    exerciseCmd cid Discharge with selectAB = True; selectBC = True; selectCA = True
+  submitMustFail (actAs actors) do
+    exerciseCmd settled Discharge with selectAB = True; selectBC = True; selectCA = True
+  -- Unequal cycle is not feasible with zero cash.
+  let unequal = initial with ca = 8
+  u <- submit (actAs actors) do
+    createCmd unequal
+  submitMustFail (actAs actors) do
+    exerciseCmd u Discharge with selectAB = True; selectBC = True; selectCA = True
+  stillUnequal <- queryContractId b u
+  assert (matches stillUnequal unequal)
+  -- A funded gross sequence completes and returns cash to its origin.
+  let funded = initial with cashA = 10
+  f <- submit (actAs actors) do
+    createCmd funded
+  f1 <- submit (actAs actors) do
+    exerciseCmd f Discharge with selectAB = True; selectBC = False; selectCA = False
+  fundedFirst <- queryContractId b f1
+  assert (matches fundedFirst (funded with cashA = 0; cashB = 10; ab = 0))
+  f2 <- submit (actAs actors) do
+    exerciseCmd f1 Discharge with selectAB = False; selectBC = True; selectCA = False
+  f3 <- submit (actAs actors) do
+    exerciseCmd f2 Discharge with selectAB = False; selectBC = False; selectCA = True
+  fundedFinal <- queryContractId c f3
+  assert (matches fundedFinal (funded with ab = 0; bc = 0; ca = 0))
+  debug "Coordination gap assertions passed: gross funding, missing authorization, atomic discharge, rollback, replay, imbalance, cash conservation."

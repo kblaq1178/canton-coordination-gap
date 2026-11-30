@@ -1,0 +1,9 @@
+cash_per_party,unavailable_party,eligible_value_pct_original,gross_pct_original,bilateral_pct_original,multilateral_pct_original
+0,0,100.0,0.0,2.46,2.66
+0,1,67.15,0.0,1.11,1.11
+5,0,100.0,8.63,25.07,39.9
+5,1,67.15,4.49,15.02,22.92
+15,0,100.0,67.36,71.55,75.14
+15,1,67.15,44.16,47.43,49.24
+30,0,100.0,88.34,89.66,91.02
+30,1,67.15,60.01,60.85,61.65

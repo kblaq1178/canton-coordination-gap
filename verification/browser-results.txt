@@ -1,0 +1,1 @@
+Chromium (HTML bytes via set_content): default, exclusion, reset, aggregate, eligible denominator, graph, JSON export, 360px layout; no page errors.
