@@ -21,7 +21,7 @@ Under independent gross settlement, none can initiate its payment. Under a legal
 
 Not a single dollar of new cash has been introduced. What changes is the way the obligations are discharged. This is an illustration of netting, not a claim that the three gross token transfers could execute without funding.
 
-This trade-off is familiar in financial infrastructure. The [IMF's October 2026 Global Financial Stability Report](https://www.elibrary.imf.org/abstract/book/9798229055673/CH003.xml) discusses how faster settlement can reduce opportunities for netting. [Project Ubin](https://www.mas.gov.sg/schemes-and-initiatives/Project-Ubin) explored decentralized liquidity-saving mechanisms as early as 2017, and academic work has examined [privacy-preserving netting](https://experts.illinois.edu/en/publications/short-paper-privacy-preserving-decentralized-netting/). A [Canton-specific October 2026 engineering note](https://maciejlewandowski.dev/blog/canton-settlement-timing/) also discusses the funding implications of choosing gross versus net settlement.
+This trade-off is familiar in financial infrastructure. The [IMF's October 2026 Global Financial Stability Report](https://www.elibrary.imf.org/display/book/9798229055673/CH003.xml?tab_body=fulltext) discusses how faster settlement can reduce opportunities for netting. [Project Ubin](https://www.mas.gov.sg/schemes-and-initiatives/Project-Ubin) explored decentralized liquidity-saving mechanisms as early as 2017, and academic work has examined [privacy-preserving netting](https://experts.illinois.edu/en/publications/short-paper-privacy-preserving-decentralized-netting/). A [Canton-specific October 2026 engineering note](https://maciejlewandowski.dev/blog/canton-settlement-timing/) also discusses the funding implications of choosing gross versus net settlement.
 
 The contribution here is narrower: a controlled, reproducible comparison of how far different coordination mechanisms can go under identical constraints, and what those results might mean for applications on Canton.
 
@@ -90,7 +90,7 @@ In practice, an institution might have granted valid standing authority, or a se
 
 ## 05 — What Canton solves, and what applications still need to solve
 
-[Canton's privacy model](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-privacy.html) differs from a globally replicated public transaction history. Parties receive the transaction information to which they are entitled, including at the subtransaction level. [Daml defines authorization](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-integrity.html) through contract and choice roles. These properties support coordinated execution without requiring every party to see every transaction detail.
+[Canton's privacy model](https://docs.canton.network/appdev/deep-dives/privacy-model) differs from a globally replicated public transaction history. Parties receive the transaction information to which they are entitled, including at the subtransaction level. [Daml defines authorization](https://www.canton.network/protocol) through contract and choice roles. These properties support coordinated execution without requiring every party to see every transaction detail.
 
 But a private ledger is not automatically a private liquidity optimizer. A coordinator that wants to identify useful offsets still needs appropriately authorized information about candidate obligations and constraints. The full-information solver used here deliberately ignores that information-access problem.
 
@@ -109,7 +109,7 @@ Existing efforts already explore these problems, including the [AtomicNet Canton
 
 ### From the model to an executable research experiment
 
-The accompanying browser explorer allows readers to reproduce the three-party example, inspect all 200 generated obligation networks, change starting liquidity and eligibility, and review the exact settlement batches. Its independent JavaScript solver was cross-checked against all 1,600 Python scenario-settings (4,800 settlement values); reconstructed settlement paths were checked for cash conservation and feasibility. [Explorer files](../index.html) and [verification evidence](verification/explorer-results.txt) are included in the repository.
+The accompanying browser explorer allows readers to reproduce the three-party example, inspect all 200 generated obligation networks, change starting liquidity and eligibility, and review the exact settlement batches. Its independent JavaScript solver was cross-checked against all 1,600 Python scenario-settings (4,800 settlement values); reconstructed settlement paths were checked for cash conservation and feasibility. [Explorer files](https://github.com/kblaq1178/canton-coordination-gap/tree/main/docs) and [verification evidence](verification/explorer-results.txt) are included in the repository.
 
 To investigate whether the simplified settlement mechanism could be expressed within Canton's contractual execution environment, I extended the computational study with a minimal [Daml proof of concept](daml-experiment/README.md). The experiment models three institutions with circular obligations under unanimous authorization. Using Daml SDK 3.5.11, it compiled successfully, passed the IDE-ledger test and returned `Experiment:experiment SUCCESS` on a running local Canton sandbox on November 30, 2026.
 
@@ -154,18 +154,18 @@ The question for builders is therefore not simply how to settle faster. It is ho
 
 ---
 
-**Reproducibility and disclosure.** The accompanying research package contains the Python scripts, raw results, summary tables, figure-generation code, the browser explorer and the locally tested Daml experiment and its verification record. Generative AI assisted with literature discovery, model development, code, analysis and drafting; the simulation has been rerun and its outputs reproduced. Independent human verification is not claimed. The work is intended as an exploratory educational analysis, not financial advice or a protocol audit. [Author disclosure: before publishing, replace this note with an accurate statement of relevant Canton holdings, ecosystem affiliations, sponsorships and commercial relationships, including any applicable HackCanton award. Do not claim no interests unless true.]
+**Reproducibility and disclosure.** The accompanying research package contains the Python scripts, raw results, summary tables, figure-generation code, the browser explorer and the locally tested Daml experiment and its verification record. Generative AI assisted with literature discovery, model development, code, analysis and drafting; the simulation has been rerun and its outputs reproduced. Independent human verification is not claimed. The work is intended as an exploratory educational analysis, not financial advice or a protocol audit.
 
 ## References
 
 1. DTCC (28 October 2026). [DTCC Tokenization Service Goes Live](https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live).
 2. DTCC. [Tokenization Service — launch scope and roadmap](https://www.dtcc.com/products-and-services/digital-assets/tokenization).
-3. IMF (October 2026). [Scaling Tokenization: New Efficiencies, New Vulnerabilities](https://www.elibrary.imf.org/abstract/book/9798229055673/CH003.xml).
+3. IMF (October 2026). [Scaling Tokenization: New Efficiencies, New Vulnerabilities](https://www.elibrary.imf.org/display/book/9798229055673/CH003.xml?tab_body=fulltext).
 4. Monetary Authority of Singapore. [Project Ubin, Phase 2](https://www.mas.gov.sg/schemes-and-initiatives/Project-Ubin).
 5. Agarwal, A., De Caro, A., & Miller, A. (2023). [Short Paper: Privacy Preserving Decentralized Netting](https://experts.illinois.edu/en/publications/short-paper-privacy-preserving-decentralized-netting/).
 6. Lewandowski, M. (14 October 2026). [Instant Settlement Is a Funding Decision](https://maciejlewandowski.dev/blog/canton-settlement-timing/).
-7. Canton Network documentation. [Privacy model](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-privacy.html).
-8. Digital Asset documentation. [Ledger integrity and authorization](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-integrity.html).
+7. Canton Network documentation. [Privacy model](https://docs.canton.network/appdev/deep-dives/privacy-model).
+8. Canton Network. [Ledger integrity and authorization](https://www.canton.network/protocol).
 9. Canton Improvement Proposals. [CIP-0056](https://github.com/canton-foundation/cips/blob/main/cip-0056/cip-0056.md).
 10. Canton Improvement Proposals. [CIP-0112](https://github.com/canton-foundation/cips/blob/main/cip-0112/cip-0112.md).
 11. OoJae. [AtomicNet repository](https://github.com/OoJae/AtomicNet).

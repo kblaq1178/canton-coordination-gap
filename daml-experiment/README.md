@@ -10,7 +10,7 @@ The author reported successful compilation and IDE-ledger testing using SDK 3.5.
 
 ## Windows / local verification
 
-Install DPM from the official [Digital Asset instructions](https://docs.digitalasset.com/build/3.4/dpm/dpm.html). Use JDK 21, then from this directory in PowerShell:
+Install DPM from the official [Canton Network instructions](https://docs.canton.network/sdks-tools/cli-tools/dpm). Use JDK 21, then from this directory in PowerShell:
 
 ```powershell
 java -version
@@ -19,7 +19,7 @@ dpm build
 dpm test
 ```
 
-On Windows, use a short working directory (e.g. `C:\Users\hp\cg`) if package-database extraction fails at long paths. Preserve logs using `Tee-Object`; check `$LASTEXITCODE` immediately after each command. If a command fails, stop and diagnose rather than claiming success.
+On Windows, use a short working directory (e.g. `C:\cg`) if package-database extraction fails at long paths. Preserve logs using `Tee-Object` and check `$LASTEXITCODE` immediately after each command.
 
 For an additional single-participant Canton sandbox test, after a successful build, start a sandbox in one terminal:
 
@@ -33,4 +33,4 @@ In another terminal in this directory:
 dpm script --dar .daml/dist/coordination-gap-0.1.0.dar --script-name Experiment:experiment --ledger-host localhost --ledger-port 6865
 ```
 
-Use the actual gRPC port reported by the sandbox if different. A local sandbox is not a test of multi-participant privacy or network resilience. Consult the [Daml Script API](https://docs.digitalasset.com/build/3.4/reference/daml-script/api/Daml-Script.html) and [sandbox guide](https://docs.digitalasset.com/build/3.4/component-howtos/application-development/dpm-sandbox.html).
+Use the actual gRPC port reported by the sandbox if different. A local sandbox is not a test of multi-participant privacy or network resilience. Consult the [Daml Script documentation](https://docs.canton.network/sdks-tools/cli-tools/daml-script) and [sandbox guide](https://docs.canton.network/sdks-tools/development-tools/sandbox).

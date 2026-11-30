@@ -1,6 +1,6 @@
 # The Coordination Gap — exploratory settlement model
 
-Version: 30 November 2026. Research prototype, not a Canton implementation, audit or production benchmark. The model and initial draft were developed with AI assistance and require author verification before publication. Check the Community Research Grants terms before submitting.
+Version: 30 November 2026. Research prototype, not a Canton implementation, audit or production benchmark.
 
 ## Reproduce
 Python 3.10+; no third-party dependencies. Run `python study.py` and `python sensitivity.py` in this folder. Each regenerates its own results and summary CSV. Both scripts use deterministic seeds 0–99, and execute four hand-checked test cases plus conservation, feasibility and dominance assertions for each scenario.
@@ -16,9 +16,9 @@ At starting cash 5 per participant with all available, primary design: gross 8.2
 ## References and context
 - Canton Foundation development roadmap: https://github.com/canton-foundation/canton-dev-fund/blob/main/2026-2028-strategic-roadmap.md
 - DTCC tokenization service: https://www.dtcc.com/products-and-services/digital-assets/tokenization/hub
-- DTCC product roadmap: https://www.dtcc.com/products-and-services/digital-assets/tokenization?trk=public_profile__posts-text
+- DTCC product roadmap: https://www.dtcc.com/products-and-services/digital-assets/tokenization
 - IMF, Scaling Tokenization: New Efficiencies, New Vulnerabilities: https://www.elibrary.imf.org/display/book/9798229055673/CH003.xml?tab_body=fulltext
-- Canton privacy model: https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-privacy.html
+- Canton privacy model: https://docs.canton.network/appdev/deep-dives/privacy-model
 - Canton multi-synchronizer execution: https://github.com/digital-asset/canton/blob/main/docs-open/src/sphinx/overview/explanations/canton/multi-synchronizer.rst
 - MAS Project Ubin: https://www.mas.gov.sg/schemes-and-initiatives/Project-Ubin
 - Agarwal et al., 2023, Privacy Preserving Decentralized Netting: https://experts.illinois.edu/en/publications/short-paper-privacy-preserving-decentralized-netting/

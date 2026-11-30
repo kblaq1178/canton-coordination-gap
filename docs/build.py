@@ -10,9 +10,9 @@ summary=[{k:(v if k=='design' else float(v)) for k,v in r.items()} for r in rows
 graphs={k:[{'edges':e,'unavailable':u} for e,u in (fn(i) for i in range(100))] for k,fn in [('cycle',fixture),('random',random_fixture)]}
 data={'summary':summary,'graphs':graphs}
 base=root/'docs'
-(base/'data.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
-html=(base/'template.html').read_text().replace('/*__ENGINE__*/',(base/'engine.js').read_text()).replace('/*__DATA__*/',json.dumps(data,separators=(',',':')))
-(base/'index.html').write_text(html)
+(base/'data.json').write_text(json.dumps(data,separators=(',',':'))+'\n', encoding='utf-8')
+html=(base/'template.html').read_text(encoding='utf-8').replace('/*__ENGINE__*/',(base/'engine.js').read_text(encoding='utf-8')).replace('/*__DATA__*/',json.dumps(data,separators=(',',':')))
+(base/'index.html').write_text(html, encoding='utf-8')
 print('Built self-contained docs/index.html')
 
 research=base/"research"
@@ -30,5 +30,3 @@ for name in ("DAML_VERIFICATION.md", "explorer-results.txt"):
 for name in ("README.md", "daml.yaml"):
     shutil.copyfile(root/"daml-experiment"/name,research/"daml-experiment"/name)
 shutil.copytree(root/"daml-experiment"/"daml",research/"daml-experiment"/"daml",dirs_exist_ok=True)
-article=research/"ARTICLE.md"
-article.write_text(article.read_text().replace("(docs/index.html)","(../index.html)"), encoding="utf-8")

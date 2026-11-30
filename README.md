@@ -5,7 +5,7 @@
 
 Independent research | November 2026
 
-[Interactive Research Explorer](https://kblaq1178.github.io/canton-coordination-gap/) · [Research Article](ARTICLE.md) · [Daml Verification](verification/DAML_VERIFICATION.md)
+[Interactive Research Explorer](https://kblaq1178.github.io/canton-coordination-gap/) · [Published Research Article on X](https://x.com/TaikenGraphics/status/2127369513351913978) · [Daml Verification](verification/DAML_VERIFICATION.md)
 
 ## Research Overview
 
@@ -31,6 +31,8 @@ Through reproducible computational experiments, an interactive research explorer
 ## Interactive Research Explorer
 
 [Launch the Research Explorer](https://kblaq1178.github.io/canton-coordination-gap/)
+
+For offline use, open `docs/index.html` from a local checkout.
 
 The explorer allows readers to independently investigate the relationship between liquidity and settlement coordination.
 
@@ -339,26 +341,28 @@ The 1,600 computational scenarios were not executed individually on the Canton l
 
 The research should therefore be interpreted as an exploratory investigation into settlement coordination rather than an empirical assessment of Canton Network's production performance.
 
+Independent human validation and peer review are not claimed.
+
+This research is not financial advice, a protocol audit or an official Canton Foundation publication.
+
 ## References and Technical Foundations
 
 - [DTCC Tokenization Service](https://www.dtcc.com/products-and-services/digital-assets/tokenization)
-- [IMF — Scaling Tokenization: New Efficiencies, New Vulnerabilities](https://www.elibrary.imf.org/abstract/book/9798229055673/CH003.xml)
+- [IMF — Scaling Tokenization: New Efficiencies, New Vulnerabilities](https://www.elibrary.imf.org/display/book/9798229055673/CH003.xml?tab_body=fulltext)
 - [Monetary Authority of Singapore — Project Ubin](https://www.mas.gov.sg/schemes-and-initiatives/Project-Ubin)
 - [Privacy Preserving Decentralized Netting](https://experts.illinois.edu/en/publications/short-paper-privacy-preserving-decentralized-netting/)
-- [Canton Ledger Privacy Model](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-privacy.html)
-- [Digital Asset — Ledger Integrity and Authorization](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-integrity.html)
+- [Canton Ledger Privacy Model](https://docs.canton.network/appdev/deep-dives/privacy-model)
+- [Canton Protocol — Ledger Integrity and Authorization](https://www.canton.network/protocol)
 - [CIP-0056](https://github.com/canton-foundation/cips/blob/main/cip-0056/cip-0056.md)
 - [CIP-0112](https://github.com/canton-foundation/cips/blob/main/cip-0112/cip-0112.md)
 - [Canton Foundation — 2026–2028 Strategic Roadmap](https://github.com/canton-foundation/canton-dev-fund/blob/main/2026-2028-strategic-roadmap.md)
 
-The accompanying research article contains the complete references and discussion.
+The [repository copy of the research article](ARTICLE.md) contains the complete references, discussion and research disclosure.
 
-## Research Disclosure
+## Research Scope
 
-Generative AI assisted with computational modeling, software development, analysis and drafting.
+This study uses synthetic financial obligation networks and controlled settlement scenarios. The reported findings are conditional on the experimental assumptions and do not represent empirical measurements of institutional liquidity savings or production Canton Network performance.
 
-The experimental methodology, source code, datasets and verification materials are publicly available for independent inspection, reproduction and constructive criticism.
+The Daml experiment was successfully executed on a local Canton sandbox and serves as a limited contractual proof of concept.
 
-This work is exploratory research. Independent human validation and peer review are not claimed.
-
-This research is not financial advice, a protocol audit or an official Canton Foundation publication.
+All source code, datasets and verification materials are available for independent inspection and reproduction.
