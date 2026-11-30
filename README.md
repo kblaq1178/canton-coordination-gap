@@ -1,55 +1,364 @@
+
 # The Coordination Gap
 
-Exploratory educational research on settlement coordination in the context of Canton. Version: 30 November 2026. This is a synthetic cash-obligation model, with a separate, minimal local Canton ledger experiment; not a production benchmark. AI assisted the research, coding and writing; independent human validation is not claimed.
+### Why Atomic Settlement Alone Is Not Enough for Capital-Efficient Markets on Canton
 
-## Read the research
+Independent research | November 2026
 
-[ARTICLE.md](ARTICLE.md) contains the article, three figures, methodology, limitations and references. The author must complete the disclosure note and add any public repository link before publishing.
+[Interactive Research Explorer](https://kblaq1178.github.io/canton-coordination-gap/) · [Research Article](ARTICLE.md) · [Daml Verification](verification/DAML_VERIFICATION.md)
 
-## Reproduce the results
+## Research Overview
 
-Python 3.10+; the settlement models use only the standard library. From this folder:
+The Coordination Gap investigates the relationship between atomic settlement, liquidity efficiency and multilateral coordination in the context of Canton Network.
 
-```sh
+The research examines a fundamental distinction in programmable financial infrastructure: the ability to execute a transaction atomically does not automatically guarantee that the selected settlement arrangement makes efficient use of available liquidity.
+
+Through reproducible computational experiments, an interactive research explorer and a locally tested Daml implementation, this study investigates how available liquidity, obligation topology and participant eligibility influence settlement outcomes.
+
+## Research at a Glance
+
+| Metric | Result |
+|---|---:|
+| Generated obligation networks | 200 |
+| Synthetic scenario-settings | 1,600 |
+| Settlement mechanisms compared | 3 |
+| Starting liquidity conditions | 4 |
+| Network designs | 2 |
+| Computational cross-checks | 4,800 |
+| Daml assertion groups passed | 7 |
+| Local Canton sandbox experiment | Successful |
+
+## Interactive Research Explorer
+
+[Launch the Research Explorer](https://kblaq1178.github.io/canton-coordination-gap/)
+
+The explorer allows readers to independently investigate the relationship between liquidity and settlement coordination.
+
+Features include:
+
+- Interactive three-institution settlement scenarios.
+- Adjustable starting liquidity and obligation values.
+- Participant eligibility controls.
+- Comparison of gross, bilateral and multilateral settlement.
+- Visualization of obligation networks.
+- Settlement batch inspection.
+- Access to all 200 generated networks.
+- Exploration of published experimental averages.
+- Scenario export in JSON format.
+
+The explorer operates locally within the browser and does not require an account, wallet, API key or backend service.
+
+Its computational engine reproduces all 4,800 settlement values from the Python reference dataset.
+
+## Experimental Methodology
+
+The computational model represents six hypothetical financial institutions connected by twelve directed cash obligations.
+
+| Parameter | Configuration |
+|---|---|
+| Institutions per network | 6 |
+| Obligations per network | 12 |
+| Obligation values | 5–20 arbitrary cash units |
+| Graphs per network design | 100 |
+| Starting cash per institution | 0, 5, 15 and 30 units |
+| Eligibility conditions | All available; one unavailable |
+| Deterministic seeds | 0–99 |
+| Total scenario-settings | 1,600 |
+
+### Network Designs
+
+- **Cycle-enriched networks:** Two balanced three-party payment cycles and six additional random obligations.
+- **Random networks:** Twelve randomly generated obligations without deliberately introduced payment cycles.
+
+Parallel obligations are permitted.
+
+### Settlement Mechanisms
+
+**Gross settlement**
+
+An optimal sequence of individually funded obligations, allowing incoming cash to fund subsequent payments.
+
+**Bilateral netting**
+
+An optimal sequence of settlement batches restricted to individual counterparty pairs.
+
+**Multilateral netting**
+
+The maximum feasible value of eligible obligations that can be discharged collectively, assuming complete information, enforceable netting and sufficient authorization.
+
+The final computational model uses exact subset reachability for gross and bilateral settlement and exhaustive subset feasibility checks for the multilateral upper bound.
+
+## Principal Findings
+
+### 1. Coordination becomes more valuable under liquidity constraints
+
+![Settlement efficiency across liquidity conditions](figures/01_liquidity.png)
+
+At five starting cash units per institution, the cycle-enriched networks produced the following average settlement outcomes:
+
+| Mechanism | Original obligation value discharged |
+|---|---:|
+| Optimal gross settlement | 12.72% |
+| Optimal bilateral netting | 32.99% |
+| Multilateral upper bound | 63.45% |
+
+At 30 starting cash units, all three mechanisms achieved the same average coverage of 97.42%.
+
+These results suggest that the additional value of settlement coordination depends on available liquidity.
+
+### 2. Obligation topology influences coordination efficiency
+
+![Influence of obligation topology](figures/02_topology.png)
+
+At five starting cash units per institution:
+
+| Mechanism | Cycle-enriched | Random |
+|---|---:|---:|
+| Gross settlement | 12.72% | 10.02% |
+| Bilateral netting | 32.99% | 27.61% |
+| Multilateral upper bound | 63.45% | 39.90% |
+
+At zero starting cash, multilateral coverage reached 50.83% in cycle-enriched networks compared with 2.66% in random networks.
+
+The findings demonstrate the importance of obligation structure within the assumptions of the model.
+
+### 3. Participant eligibility affects settlement opportunities
+
+![Impact of participant unavailability](figures/03_availability.png)
+
+In cycle-enriched networks with five starting cash units, excluding one institution reduced eligible obligation value to 68.56% of original value.
+
+Multilateral coverage of original obligations declined from 63.45% to 39.74%.
+
+Coverage of the remaining eligible obligations declined to 55.11%.
+
+These results distinguish the loss of eligible obligations from changes in settlement opportunities within the surviving network.
+
+All reported percentages are descriptive, equally weighted network-level averages from synthetic experiments, not estimates of actual financial market performance.
+
+## Daml Settlement Experiment
+
+The computational research is complemented by a minimal Daml smart contract experiment examining the relationship between settlement feasibility, contractual authorization and atomic execution.
+
+The implementation models circular financial obligations between three institutions using shared contractual state.
+
+### Verification Results
+
+| Assertion Group | Result |
+|---|---|
+| Gross settlement funding constraints | Passed |
+| Missing authorization rejection | Passed |
+| Atomic discharge of balanced obligations | Passed |
+| State preservation following failure | Passed |
+| Settlement replay rejection | Passed |
+| Insufficiently funded imbalance rejection | Passed |
+| Cash conservation | Passed |
+
+The experiment was compiled using Daml SDK 3.5.11 and successfully executed in both the Daml IDE-ledger test environment and a running local Canton sandbox on November 30, 2026.
+
+The IDE-ledger test reported 15 transactions and three active contracts at completion.
+
+The local Canton execution returned:
+
+```text
+Coordination gap assertions passed: gross funding,
+missing authorization, atomic discharge, rollback,
+replay, imbalance, cash conservation.
+
+Experiment:experiment SUCCESS
+```
+
+The verification record contains console excerpts supplied by the author.
+
+[View the Daml implementation](daml-experiment/)
+
+[View the verification record](verification/DAML_VERIFICATION.md)
+
+The implementation is a shared-state proof of concept, not a production settlement protocol or demonstration of distributed transaction privacy.
+
+## Repository Structure
+
+```text
+canton-coordination-gap/
+├── ARTICLE.md
+├── README.md
+├── INITIAL_METHOD.md
+├── study.py
+├── sensitivity.py
+├── exact.py
+├── paired_analysis.py
+├── figures.py
+├── exact_results.csv
+├── exact_summary.csv
+├── figures/
+├── docs/
+│   ├── index.html
+│   ├── engine.js
+│   ├── data.json
+│   └── build.py
+├── daml-experiment/
+│   ├── daml.yaml
+│   ├── verify.ps1
+│   └── daml/
+│       ├── Settlement.daml
+│       └── Experiment.daml
+└── verification/
+```
+
+## Reproducing the Computational Research
+
+### Requirements
+
+- Python 3.10 or later.
+- Node.js for explorer verification.
+- Matplotlib and NumPy for regenerating figures.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kblaq1178/canton-coordination-gap.git
+cd canton-coordination-gap
+```
+
+Execute the computational experiments:
+
+```bash
 python study.py
 python sensitivity.py
 python exact.py
 python paired_analysis.py
 ```
 
-The first two commands reproduce the historical heuristic baseline CSVs. `exact.py` produces `exact_results.csv` and `exact_summary.csv`, the **authoritative data for the article**. It also checks the exact multilateral results against the initial scripts. `paired_analysis.py` reproduces the descriptive graph-level comparisons. For figures, install `matplotlib` and `numpy` and run `python figures.py`.
+The initial scripts reproduce the historical heuristic baseline experiments. The exact optimization script generates the authoritative datasets used in the research article:
 
-## Design and methods
+- `exact_results.csv`
+- `exact_summary.csv`
 
-Six institutions, twelve directed indivisible obligations with amounts 5–20 arbitrary units, two designs (100 seeded graphs each), four equal starting balances (0, 5, 15, 30), two eligibility settings (all available or one unavailable). Every obligation touching the randomly selected unavailable institution is excluded in the second setting. This creates 1,600 scenario-settings on 200 generated graphs, not 1,600 independent graphs. Cycle-enriched graphs contain two balanced three-party cycles and six random obligations; random graphs contain twelve random obligations. Both use seeds 0–99. Parallel edges are allowed.
+The initial methodology is preserved in `INITIAL_METHOD.md` for transparency.
 
-The final model uses exact reachability over obligation subsets for optimal sequences of individual gross payments and bilateral batches. The multilateral bound is the maximum gross obligation value of any eligible subset with nonnegative final balances. All mechanisms receive the same complete information and reuse incoming cash; no credit or external funding is introduced. The model assumes enforceable netting where allowed. The full-information upper bound does not implement private discovery or real authorization workflows.
+### Regenerate Research Figures
 
-Main metric: arithmetic mean of per-graph discharged original obligation value / original value, expressed as a percentage. Eligible coverage uses the remaining eligible value as denominator; zero-eligible scenarios are excluded from that ratio. The average ratios are not a multiplicative decomposition. This is descriptive synthetic analysis, not inference about financial markets.
+```bash
+python -m pip install matplotlib numpy
+python figures.py
+```
 
-## Principal results (exact scheduling)
+### Verify the Interactive Explorer
 
-| Design / cash / eligibility | Gross | Bilateral | Multilateral |
-|---|---:|---:|---:|
-| Cycle / 5 / all | 12.72% | 32.99% | 63.45% |
-| Random / 5 / all | 10.02% | 27.61% | 39.90% |
-| Cycle / 5 / one unavailable | 6.63% | 22.13% | 39.74% |
-| Cycle / 30 / all | 97.42% | 97.42% | 97.42% |
+```bash
+python docs/build.py
+node verification/verify-explorer.cjs
+```
 
-At five units and one unavailable party, cycle-enriched eligibility is 68.56% of original value and multilateral eligible coverage is 55.11%. At zero cash with all available the multilateral bound is 50.83% for cycle-enriched graphs versus 2.66% for random graphs.
+The verification script compares the JavaScript computational engine against all 4,800 reference settlement values and checks reconstructed settlement paths.
 
-## Verification and scope
+## Reproducing the Daml Experiment
 
-`exact.py` checks hand-calculated cases, 30 smaller recursive cross-checks, ordering/dominance bounds, heuristic comparisons, and every multilateral result against the earlier outputs. On 30 November 2026 the final exact CSV files reproduced byte-for-byte when rerun. These are internal checks, not external peer review. See the article for caveats on legal netting, privacy, timing, availability, scalability and realistic settlement constraints. `INITIAL_METHOD.md` records the historical methodology; its heuristic values are superseded for the final article.
+### Requirements
 
-## Interactive explorer
+- Java Development Kit 21.
+- Daml Package Manager (DPM).
+- Daml SDK 3.5.11.
 
-Open `docs/index.html` in a browser. No server, account, dependency install or live network connection is necessary for the interactive simulation. It includes a three-party example, all published averages, and individual seeded graphs. Use `python docs/build.py` to regenerate its embedded data and source. Use `node verification/verify-explorer.cjs` to compare all 4,800 exact values with the Python CSV and validate reconstructed paths. Browser interaction tests are in `verification/browser_check.py` (requires Playwright and Chromium; executable path is configurable in the script). The browser was tested by loading the exact HTML bytes because file navigation was blocked in the test environment.
+Navigate to the experiment directory:
 
-## Daml experiment
+```bash
+cd daml-experiment
+```
 
-`daml-experiment/` contains a minimal shared-state prototype and regression script. On 30 November 2026 the author reported a successful build with SDK 3.5.11, IDE-ledger test (15 transactions; 3 active contracts at completion), and local Canton sandbox execution (`Experiment:experiment SUCCESS`). See the [verification record](verification/DAML_VERIFICATION.md) for supplied console excerpts, limitations and commands. The local run is not independently re-executed by the packaging environment. The source files in this release are unchanged from the supplied project; the SDK pin has been updated. This is not real token settlement, a privacy protocol or a production benchmark.
+Install the required SDK if unavailable:
 
-## Public release
+```bash
+dpm install 3.5.11
+```
 
-Create a public repository, upload this folder's contents, then enable GitHub Pages from `main` / `/docs`. See `RELEASE.md`. The public repository and deployment have not been created here. Verify grant terms, article citations, personal disclosures and public URLs before submitting.
+Compile and test:
+
+```bash
+dpm build
+dpm test
+```
+
+On Windows, a short working directory may be necessary to avoid package-database extraction errors caused by long file paths.
+
+### Canton Sandbox Verification
+
+Start a local Canton sandbox:
+
+```bash
+dpm sandbox --dar .daml/dist/coordination-gap-0.1.0.dar
+```
+
+In a separate terminal, execute the experiment:
+
+```bash
+dpm script --dar .daml/dist/coordination-gap-0.1.0.dar --ledger-host localhost --ledger-port 6865 --script-name Experiment:experiment
+```
+
+Adjust the ledger port if the sandbox reports a different one.
+
+## Research Verification
+
+The computational research includes:
+
+- Deterministic scenario generation.
+- Hand-calculated reference cases.
+- Recursive solver cross-checks.
+- Settlement feasibility checks.
+- Cash conservation checks.
+- Settlement mechanism dominance checks.
+- Sensitivity analysis.
+- Paired graph-level comparisons.
+- Byte-for-byte reproduction of exact result datasets.
+- Cross-language verification of the Python and JavaScript implementations.
+
+The Daml experiment provides additional contractual execution evidence through local IDE-ledger and Canton sandbox testing.
+
+These verification procedures establish consistency within the implemented experimental models. They do not constitute independent peer review or production system certification.
+
+## Interpretation and Limitations
+
+The computational model uses synthetic, static cash obligations under explicitly defined assumptions.
+
+It does not measure:
+
+- Actual institutional liquidity savings.
+- Live Canton transaction throughput.
+- Settlement latency.
+- Production-scale performance.
+- Distributed transaction privacy.
+- Legal enforceability or settlement finality.
+- Dynamic market activity.
+- Operational resilience.
+
+The multilateral settlement result represents a full-information upper bound, assuming legally enforceable netting and sufficient authorization.
+
+The Daml implementation uses shared contractual state and does not implement CIP-0056 or CIP-0112 settlement interfaces, real token transfers or privacy-preserving discovery.
+
+The 1,600 computational scenarios were not executed individually on the Canton ledger.
+
+The research should therefore be interpreted as an exploratory investigation into settlement coordination rather than an empirical assessment of Canton Network's production performance.
+
+## References and Technical Foundations
+
+- [DTCC Tokenization Service](https://www.dtcc.com/products-and-services/digital-assets/tokenization)
+- [IMF — Scaling Tokenization: New Efficiencies, New Vulnerabilities](https://www.elibrary.imf.org/abstract/book/9798229055673/CH003.xml)
+- [Monetary Authority of Singapore — Project Ubin](https://www.mas.gov.sg/schemes-and-initiatives/Project-Ubin)
+- [Privacy Preserving Decentralized Netting](https://experts.illinois.edu/en/publications/short-paper-privacy-preserving-decentralized-netting/)
+- [Canton Ledger Privacy Model](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-privacy.html)
+- [Digital Asset — Ledger Integrity and Authorization](https://docs.digitalasset.com/overview/3.5/explanations/ledger-model/ledger-integrity.html)
+- [CIP-0056](https://github.com/canton-foundation/cips/blob/main/cip-0056/cip-0056.md)
+- [CIP-0112](https://github.com/canton-foundation/cips/blob/main/cip-0112/cip-0112.md)
+- [Canton Foundation — 2026–2028 Strategic Roadmap](https://github.com/canton-foundation/canton-dev-fund/blob/main/2026-2028-strategic-roadmap.md)
+
+The accompanying research article contains the complete references and discussion.
+
+## Research Disclosure
+
+Generative AI assisted with computational modeling, software development, analysis and drafting.
+
+The experimental methodology, source code, datasets and verification materials are publicly available for independent inspection, reproduction and constructive criticism.
+
+This work is exploratory research. Independent human validation and peer review are not claimed.
+
+This research is not financial advice, a protocol audit or an official Canton Foundation publication.
